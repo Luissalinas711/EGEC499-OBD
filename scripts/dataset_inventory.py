@@ -1,7 +1,5 @@
 # DATASET INVENTORY
 # Prints what the KIT and HCRL OBD-II datasets record: columns, rates and value ranges.
-# Works from the two archives as downloaded, and unpacks them itself the first time.
-
 
 import glob
 import io
@@ -117,7 +115,13 @@ moving = {"KIT": (kit_moving["Engine RPM [RPM]"], kit_moving["Vehicle Speed Sens
 print("\nwhile moving")
 for name, (rpm, speed, pressure, throttle) in moving.items():
     ratio = speed / (rpm / 1000)
-    print(f"   {name:<5} rpm with speed r = {rpm.corr(speed):.3f}   pressure with throttle r = {pressure.corr(throttle):.3f}   "
+    print(f"   {name:<5} rpm with speed r = {rpm.corr(speed):.4f}   pressure with throttle r = {pressure.corr(throttle):.4f}   "
           f"km/h per 1000 rpm, 5th to 95th percentile: {ratio.quantile(0.05):.1f} to {ratio.quantile(0.95):.1f}   "
           f"throttle, 5th to 95th percentile: {throttle.quantile(0.05):.1f} to {throttle.quantile(0.95):.1f}")
+
+# HCRL manifold pressure while moving: its median, the share of rows at 0 kPa, and the correlation without those rows
+pressure = hcrl_moving["Intake_air_pressure"]
+nonzero = hcrl_moving[pressure > 0]
+print(f"   HCRL  manifold pressure median {pressure.median():.0f} kPa   share of rows at 0 kPa {(pressure == 0).mean():.3f}   "
+      f"pressure with throttle r without them = {nonzero['Intake_air_pressure'].corr(nonzero['Absolute_throttle_position']):.4f}")
 print()
