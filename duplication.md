@@ -1,7 +1,7 @@
 # Duplication in EngineFaultDB
 
-In EngineFaultDB, the low-voltage block repeats the lean-mixture block: its MAP and TPS columns are identical to lean's across 14,000 rows, and its other twelve columns match lean's segment by segment.
-This note records what the file contains and how to check it, and does not interpret the cause.
+In EngineFaultDB, the low-voltage block's MAP and TPS columns are identical to the lean-mixture block's across 14,000 rows, shifted by one segment, and its other twelve columns are indistinguishable from lean's at the segment level.
+This note records what the file contains and how to check it.
 
 **The file:** `EngineFaultDB_Final.csv`, 5,334,236 bytes, 55,999 rows, 15 columns, downloaded from `raw.githubusercontent.com/leoxthomas/EngineFaultDB`.
 SHA-256 `70021a35b2b2efb294e49f4c78b80a391a05414d44d4564c429645eb32260763`.
@@ -45,11 +45,11 @@ The table gives the median and the largest of the fourteen gaps, and the largest
 | Lambda | 0.0214 | 0.1213 |
 | AFR | 0.0216 | 0.1220 |
 
-## 4. Repeated segments
+## 4. Repeated MAP and TPS traces
 
 Every candidate 1000-row segment in the file was compared on MAP and TPS, on two grids per block (one counted from its first row, one from its last) because two blocks are not a whole number of segments long.
 The 79 candidates hold 65 distinct traces, 14 of which appear twice: lean segments 2 to 15 with low-voltage segments 1 to 14, in order.
-No other candidate repeats.
+No other trace appears twice.
 
 ## 5. The same gap between every pair of classes
 
