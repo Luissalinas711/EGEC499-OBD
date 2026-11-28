@@ -15,7 +15,7 @@ Fall 2026 is the analysis on an existing dataset. Spring 2027 is the physical bu
 EngineFaultDB (Vergara et al., IEEE Access 11, 2023, DOI 10.1109/ACCESS.2023.3331316, GPL-3.0) at https://github.com/leoxthomas/EngineFaultDB.
 The CSV is not committed. The startup cell downloads it into `data/raw/`, and `data/DATA_SOURCE.md` pins the exact file by checksum.
 
-**One block of this dataset repeats another.** Read `duplication.md` before using any four-class result from this repository.
+**Two of this dataset's classes share their MAP and TPS columns.** Read `duplication.md` before using any four-class result from this repository.
 
 ## Files
 
@@ -56,7 +56,7 @@ Two scripts stand alone, need only pandas and numpy, and can be run at any time:
 
 - **Restart the runtime after editing anything in `src/`.** Python keeps the imported copy for the rest of the session.
 - **Results are written to Google Drive**, and the finish cell copies them into `results/` and `figures/`. To run outside Colab, change `DRIVE` in `src/config.py`.
-- **Every result CSV carries a `run_at` column**, and every script that reads one prints it first, so stale results are visible.
+- **Every result CSV except `label_medians.csv` carries a `run_at` column**, and every script that reads one prints it first, so stale results are visible.
 
 ## Methods
 
@@ -64,19 +64,19 @@ The rules are in `protocol.md`. In short:
 
 - **The file is ordered.** Each class is a block of 1000-row segments, and each segment holds one operating point. A shuffled split puts rows from one segment on both sides, so it tests conditions the model has already seen.
 - **Blocked split:** each class block is cut into five contiguous pieces, and the rows within 500 of a test piece are dropped from training.
-- **Segment split:** whole segments are held out in 11 folds, with each low-voltage segment kept in the fold of the lean segment it repeats.
+- **Segment split:** whole segments are held out in 11 folds, with each low-voltage segment kept in the fold of the lean segment whose MAP and TPS columns it shares.
 - **The ladder:** five nested sets of columns, from all fourteen down to the four dedicated PIDs. `audit.py` checks the nesting on import.
 - **Scoring:** macro F1, reported as the range across folds. Random guessing scores 0.249. A paired *t*-test on the matched folds is supporting evidence, not proof.
 
 ## Findings so far
 
-As of 12 November 2026. Each item names the file it comes from.
+As of 27 November 2026. Each item names the file it comes from.
 
 ### The dataset
 
-- **Each class block is a run of 1000-row segments.** 154 of the 168 largest row-to-row steps fall exactly on a segment boundary (`segment_edges.csv`).
-- **The low-voltage block repeats the lean-mixture block.** Its MAP and TPS columns are identical to lean's across 14,000 rows, offset by one segment, and the other twelve columns match segment for segment (`duplication.md`).
-- **So the file holds 42 distinct operating points, not 56.** The 14 low-voltage segments are the repeats.
+- **Each class block is a run of 1000-row segments.** 156 of the 168 largest row-to-row steps fall exactly on a segment boundary (`segment_edges.csv`).
+- **The low-voltage block's MAP and TPS columns are identical to the lean-mixture block's**, across 14,000 rows and shifted by one segment, and its other twelve columns are indistinguishable from lean's at the segment level (`duplication.md`).
+- **So the file holds 42 distinct operating points, not 56.** The 14 low-voltage segments share their MAP and TPS traces with lean segments 2 to 15.
 - **Fault is confounded with operating point.** Of the 581 pairs of segments from different classes, 3 sit at a matched operating point and 10 at a matched or loosely matched one. 27 of the 42 segments have no such partner (`operating_point_pairs.csv`). A score above chance can therefore come from recognizing operating points, not faults.
 - **At the few shared operating points, the columns that separate classes are analyzer gases and lambda.** HC separates no fault from rich mixture, and lambda, CO and CO2 separate rich from lean. Each verdict rests on one to four pairs, so this is a description and not a test.
 - **MAP and TPS are recorded in volts**, not the kPa and percent the paper states: 0.45 to 4.55 and 0.38 to 4.05 (`week1_structure.json`).
@@ -102,11 +102,11 @@ As of 12 November 2026. Each item names the file it comes from.
 - **Logistic regression falls, mostly when the analyzer gases are removed.** All fourteen against the four PIDs is +0.211 (*p* = 0.005) and +0.215 (*p* = 0.002). On the segment folds its top and bottom ranges overlap, and the tests are uncorrected.
 - **On the segment folds, every rung's fold range covers random guessing**, including all fourteen columns. So "no cost established" means the ladder had little to lose. It does not show that the port columns match the laboratory set.
 - **With low voltage left out, the reading is the same.** Random guessing is 0.331 there. Random forest drops +0.070 from top to bottom (*p* = 0.151) and logistic regression +0.301 (*p* = 0.002) (`segment_ladder.csv`).
-- **The lean and low-voltage confusion is the duplication, not a detection limit.** 44% of true low voltage is predicted as lean mixture (`port_confusion.csv`), because the two classes carry the same values. **It must not be reported as a limit of the OBD-II port.**
+- **The lean and low-voltage confusion is the duplication, not a detection limit.** 44% of true low voltage is predicted as lean mixture (`port_confusion.csv`), because the two classes share their MAP and TPS values and are indistinguishable at the segment level in the other twelve columns. **It must not be reported as a limit of the OBD-II port.**
 
 ### Real cars
 
-- **Two public road datasets record all four dedicated PIDs**, and one records fuel trim. Neither has fault labels, lambda or control module voltage (`dataset_inventory.md`).
+- **Two public road datasets record all four dedicated PIDs**, and one records fuel trim. Neither has fault labels, lambda, fuel system status or control module voltage (`dataset_inventory.md`).
 
 ## Earlier claims that no longer stand
 
