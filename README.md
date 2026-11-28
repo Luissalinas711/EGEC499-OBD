@@ -1,9 +1,9 @@
 # EGEC 499: From Data to Device
 
-**Student:** Luis Rey Salinas Jr.
-**Mentor:** Dr. Yoonsuk Choi
-**School:** California State University, Fullerton
-**Department:** Electrical Engineering
+**Student:** Luis Rey Salinas Jr.  
+**Mentor:** Dr. Yoonsuk Choi  
+**School:** California State University, Fullerton  
+**Department:** Electrical Engineering  
 
 Which engine faults stay detectable using only measurements an OBD-II port can supply,
 how much detection performance is lost as the measurements are restricted, and do real cars supply what is left?
