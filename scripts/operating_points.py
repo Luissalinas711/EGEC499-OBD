@@ -1,5 +1,5 @@
 # OPERATING POINTS
-# Compares every pair of segments from the three classes that are not repeats. protocol.md fixes the rules.
+# Compares every pair of segments from no fault, rich mixture and lean mixture. protocol.md fixes the rules.
 # Writes operating_point_pairs.csv. Read it with report.py.
 
 import pandas as pd
@@ -13,7 +13,7 @@ names = config.FAULT_NAMES
 df = load()
 other_columns = [column for column in df.columns if column not in POINT + ["fault"]]
 
-# Low-voltage segments repeat lean ones, so they are left out
+# Low-voltage segments share lean's MAP and TPS values (duplication.md), so they are left out
 segments = [segment for segment in SEGMENTS if segment[0] != LOW_VOLTAGE]
 
 # Mean and SD of every column inside each segment
