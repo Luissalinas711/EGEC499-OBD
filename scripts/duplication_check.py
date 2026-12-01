@@ -4,12 +4,10 @@
 
 import hashlib
 import os
-
 import numpy as np
 import pandas as pd
 
 RECORDED_SHA256 = "70021a35b2b2efb294e49f4c78b80a391a05414d44d4564c429645eb32260763"
-
 DATA_URL = "https://raw.githubusercontent.com/leoxthomas/EngineFaultDB/main/EngineFaultDB_Final.csv"
 
 # The first path that exists is used
@@ -26,7 +24,6 @@ SEGMENT = 1000                  # rows in one segment
 SHIFT = 1000                    # low voltage row n is compared with lean mixture row n + SHIFT
 FINGERPRINT = ["MAP", "TPS"]    # columns a segment is matched on in step 4
 PAIRS = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]    # class pairs in step 5
-
 
 def class_blocks(labels):
     # {label: (first_row, last_row)} for each unbroken run of one label
@@ -119,7 +116,7 @@ for label, (first, last) in blocks.items():
 candidates = sum(len(group) for group in seen.values())
 repeated = [group for group in seen.values() if len(group) > 1]
 
-print("\n4. REPEATED SEGMENTS")
+print("\n4. REPEATED MAP AND TPS TRACES")
 print(f"   {candidates} candidate segments matched on {', '.join(FINGERPRINT)}")
 print(f"   {len(seen)} distinct, {len(repeated)} appear more than once")
 for group in repeated:
