@@ -48,8 +48,9 @@ Revised on: 12 November 2026. The 4 October rules below are unchanged. The later
 - **2 November 2026: both conditions under "What would change my mind" were met.**
   Random forest: adjacent rungs overlap, top against bottom is *p* = 0.846, and the lowest rung's range (0.188 to 0.435) covers guessing at 0.249. So no drop between rungs is claimed, and the port-only set is reported as carrying no established fault signal in this dataset.
   Logistic regression falls from 0.259–0.440 at the top rung to 0.075–0.176 at the bottom, *p* = 0.005.
-- **10 November 2026: merging labels 2 and 3 is the wrong three-class view.** Low voltage repeats lean (`duplication.md`), so the three-class run leaves low voltage out instead. `three_class_f1` in `ladder.csv` is the merged figure and is not the three-class result.
-- **10 November 2026: the next run holds out whole segments**, with each repeated lean and low-voltage pair kept together, so a segment and its repeat cannot land on opposite sides of the split. Nothing above is withdrawn; the new result is reported beside the current one. Its rules follow.
+- **10 November 2026: merging labels 2 and 3 is the wrong three-class view.** Low voltage shares lean's MAP and TPS values and is indistinguishable from it at the segment level in the other twelve columns (`duplication.md`), so the three-class run leaves low voltage out instead. `three_class_f1` in `ladder.csv` is the merged figure and is not the three-class result.
+- **10 November 2026: the next run holds out whole segments**, with each lean segment and the low-voltage segment that shares its MAP and TPS kept together, so the two cannot land on opposite sides of the split. Nothing above is withdrawn; the new result is reported beside the current one. Its rules follow.
+- **30 November 2026: wording only.** Three sentences in this file said low voltage "repeats" lean. They now say what the file shows: identical MAP and TPS, and the other twelve columns indistinguishable at the segment level. No rule or result changed.
 
 ## Segment-based rerun
 
@@ -81,7 +82,7 @@ The rule was set from engine speed, MAP and TPS alone, so how many pairs it matc
 - **Question:** were different faults recorded at the same operating points, and where they were, do the other columns differ between classes by more than they differ within a class?
 - **Operating point:** a segment's mean engine speed, MAP and TPS.
 - **Gap:** the difference between two segments' means on a column, over the average of their two standard deviations, as in `duplication.md`. The distance between two segments is the largest of their three operating-point gaps.
-- **Matched:** a distance of at most 1. **Loosely matched:** at most 2. Neither was tuned. Low voltage is left out because its segments repeat lean ones, leaving 42 segments and 861 pairs.
+- **Matched:** a distance of at most 1. **Loosely matched:** at most 2. Neither was tuned. Low voltage is left out because its segments share lean's MAP and TPS and are indistinguishable from them at the segment level, leaving 42 segments and 861 pairs.
 - **How it is read:** a column separates two classes if its smallest gap between them is larger than its largest gap among same-class pairs. The counts are small, so this is a description and not a test.
   Two segments at the same operating point can still differ in conditions the file does not record, so a separation is evidence of a fault signature and not proof of one.
 - **What would change my mind:** if no column separates, I report no fault signature apart from operating point. If some do, I report which, and claim nothing beyond the shared points.
